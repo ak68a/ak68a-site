@@ -5,74 +5,52 @@ import { useTheme } from "./ThemeProvider";
 import { useScramble, useScrambleLoop } from "./useScramble";
 
 const domains = [
-  "AI & Machine Learning",
-  "Payments",
-  "Banking",
-  "Lending & Credit",
+  "Fintech Security",
+  "Offensive Security",
+  "AI/ML Systems",
   "Blockchain & Crypto",
+  "Agent Infrastructure",
 ];
 
-const services = [
+const building = [
   {
-    name: "AI/ML Engineering",
-    description: "Production ML systems for fintech — fraud detection, compliance automation, risk scoring, and LLM-powered intelligence pipelines.",
+    name: "Clossir",
+    url: "https://clossir.com",
+    description:
+      "Cross-chain identity and compliance infrastructure for tokenized finance. I build it and I break it.",
   },
   {
-    name: "Fractional CTO",
-    description: "Part-time technical leadership for startups that need a CTO but not a full-time one. Architecture decisions, team buildout, engineering culture, vendor evaluation, and board-level technical strategy.",
+    name: "AOS",
+    url: "https://theagenticsystems.company",
+    description:
+      "Agent Orchestration System. Structural enforcement for agent work: tier-based gates, append-only audit, diff-computed risk. Governance, not vibes.",
+  },
+  {
+    name: "Zia",
+    url: "https://github.com/the-systems-company/zia",
+    description:
+      "Open-source agent-native secrets management. Zero-knowledge: agents get handles, never plaintext. Auto-rotation, envelope encryption, full audit trail.",
   },
 ];
-
-const clients = {
-  enterprises: [
-    { name: "PayPal", url: "https://www.paypal.com" },
-    { name: "Fiserv", url: "https://www.fiserv.com" },
-    { name: "Apex Fintech Solutions", url: "https://www.apexfintechsolutions.com" },
-    { name: "Happen", url: "https://happen.com" },
-    { name: "Tilt", url: "https://tilt.com" },
-  ],
-  startups: [
-    { name: "Catena", url: "https://catena.com/" },
-    { name: "Radius", url: "https://www.radiustech.xyz/" },
-    { name: "volAI", url: "https://vol-ai.com/" },
-    { name: "Magellan Payments", url: "https://magellanpayments.com/" },
-    { name: "Path Crypto", url: "https://www.pathcrypto.com/", note: "Acq. Gemini" },
-  ],
-};
 
 const openSource = [
   {
     name: "x402",
     url: "https://www.x402.org",
     description:
-      "Open protocol for HTTP-native payments. Enables machines and agents to pay for resources using the 402 status code.",
+      "Open protocol for HTTP-native payments. Machines and agents pay for resources using the 402 status code.",
   },
   {
     name: "Agent Commerce Kit (ACK)",
     url: "https://www.agentcommercekit.com",
     description:
-      "Open-source toolkit for agent-to-agent commerce. DIDs, verifiable credentials, JWT signing, and payment primitives.",
+      "Agent-to-agent commerce. DIDs, verifiable credentials, JWT signing, and payment primitives.",
   },
   {
     name: "Machine Payment Protocol (MPP)",
     url: "https://github.com/tempoxyz/mpp-specs",
     description:
-      "Payment protocol for AI agents over MCP. Adds payment credentials and receipts to tool calls so agents can pay for services inside the message flow.",
-  },
-];
-
-const ventures = [
-  {
-    name: "Clossir",
-    url: "https://clossir.com",
-    description:
-      "Complete infrastructure for tokenized finance. Identity, compliance, assets, and vaults, one platform, every chain.",
-  },
-  {
-    name: "Trio",
-    url: "https://trio.dev",
-    description:
-      "AI-powered vetting platform and specialized fintech staffing for engineering teams.",
+      "Payment protocol for AI agents over MCP. Payment credentials and receipts inside the tool call flow.",
   },
 ];
 
@@ -241,8 +219,8 @@ export default function Home() {
           <br />
           <div className="container">
             <p>
-              AI/ML Engineer building intelligent systems
-              for financial infrastructure.
+              Building and breaking financial infrastructure.
+              AI systems, offensive security, agent orchestration.
             </p>
           </div>
 
@@ -290,18 +268,26 @@ export default function Home() {
             <div className="panel-content">
               <h4 className="panel-title">/consult</h4>
               <p className="consult-tagline">
-                I build AI/ML systems and lead engineering for fintech teams.
+                I build financial infrastructure and break it before anyone else does.
               </p>
               <p className="consult-domains-line">
                 {domains.join(" / ")}
               </p>
-              <div className="consult-services">
-                {services.map((s) => (
-                  <div key={s.name} className="service-item">
-                    <span className="service-name">{s.name}</span>
-                    <span className="service-desc">{s.description}</span>
-                  </div>
-                ))}
+
+              <div className="consult-own-work">
+                <h5 className="consult-section-title">Building</h5>
+                <ul className="panel-project-list">
+                  {building.map((project) => (
+                    <li key={project.name} className="project-item">
+                      <span className="project-name">
+                        {project.url ? (
+                          <a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a>
+                        ) : project.name}
+                      </span>
+                      <span className="project-desc">{project.description}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="consult-own-work">
@@ -320,50 +306,7 @@ export default function Home() {
                 </ul>
               </div>
 
-              <div className="consult-own-work">
-                <h5 className="consult-section-title">Ventures</h5>
-                <ul className="panel-project-list">
-                  {ventures.map((project) => (
-                    <li key={project.name} className="project-item">
-                      <span className="project-name">
-                        {project.url ? (
-                          <a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a>
-                        ) : project.name}
-                      </span>
-                      <span className="project-desc">{project.description}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="consult-clients">
-                <h5 className="consult-section-title">Clients & Partners</h5>
-                <div className="clients-grid">
-                  <div className="clients-column">
-                    <span className="clients-label">Enterprises</span>
-                    {clients.enterprises.map((c) => (
-                      <span key={c.name} className="client-name">
-                        {c.url ? (
-                          <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a>
-                        ) : c.name}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="clients-column">
-                    <span className="clients-label">Startups</span>
-                    {clients.startups.map((c) => (
-                      <span key={c.name} className="client-name">
-                        {c.url ? (
-                          <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a>
-                        ) : c.name}
-                        {c.note && <span className="client-note"> ({c.note})</span>}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-<div className="consult-contact">
+              <div className="consult-contact">
                 <h5 className="consult-section-title">Get in Touch</h5>
                 <p className="contact-desc">
                   <a href="mailto:hey@ak68a.co">hey@ak68a.co</a>

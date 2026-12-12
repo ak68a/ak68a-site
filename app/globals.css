@@ -322,7 +322,7 @@ footer {
 .consult-domains-line {
   font-size: 12px;
   opacity: 0.4;
-  margin: 12px 0 0;
+  margin: 12px 0 32px;
   line-height: 22px;
 }
 
@@ -389,7 +389,6 @@ footer {
 .consult-contact {
   margin-bottom: 40px;
   padding-bottom: 40px;
-  border-bottom: 1px solid var(--toggle-border);
 }
 
 .contact-desc {
