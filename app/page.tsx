@@ -21,13 +21,13 @@ const building = [
   },
   {
     name: "AOS",
-    url: "https://theagenticsystems.company",
+    url: "#",
     description:
       "Agent Orchestration System. Structural enforcement for agent work: tier-based gates, append-only audit, diff-computed risk. Governance, not vibes.",
   },
   {
     name: "Zia",
-    url: "https://github.com/the-systems-company/zia",
+    url: "#",
     description:
       "Open-source agent-native secrets management. Zero-knowledge: agents get handles, never plaintext. Auto-rotation, envelope encryption, full audit trail.",
   },
